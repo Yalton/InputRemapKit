@@ -1,4 +1,4 @@
-# InputRemapManager (Godot C# addon)
+# InputRemapKit (Godot C# addon)
 
 Runtime input rebinding for Godot 4 / C#: rebind keyboard and mouse-button
 actions, detect conflicts, reset to defaults, and persist overrides — all on top
@@ -10,18 +10,14 @@ file).
 | File | Role |
 |------|------|
 | `InputRemapManager.cs` | Autoload singleton with the rebinding API. |
-| `InputRemapManager.tscn` | Autoload scene (single Node + script). |
 | `Log.cs` | Internal `GD.Print` logging shim. |
-
-> The scene references the script at `res://addons/InputRemapManager/...`; install
-> the folder at exactly that path.
 
 ## Setup
 
-1. Copy/clone this folder to `res://addons/InputRemapManager/`.
+1. Copy/clone this folder to `res://addons/InputRemapKit/`.
 2. Register the autoload (Project Settings → Autoload):
    ```
-   InputRemapManager = "res://addons/InputRemapManager/InputRemapManager.tscn"
+   InputRemapManager = "*res://addons/InputRemapKit/InputRemapManager.cs"
    ```
 
 That's it — it works out of the box. On startup it snapshots your current
@@ -67,9 +63,13 @@ it to refresh your controls UI and any on-screen key hints.
   `SerializeEvent`/`DeserializeEvent` if you need them).
 - No `[GlobalClass]`, so no host-project type collisions.
 
+## Porting caveats
+
+None. Depends only on Godot's `InputMap` and writes `user://input_bindings.cfg`.
+
 ## Shipping as a submodule
 
 ```bash
-git rm -r addons/InputRemapManager      # if it was committed inline first
-git submodule add git@github.com:Yalton/InputRemapManager.git addons/InputRemapManager
+git rm -r addons/InputRemapKit      # if it was committed inline first
+git submodule add git@github.com:Yalton/InputRemapManager.git addons/InputRemapKit
 ```
