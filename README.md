@@ -2,14 +2,16 @@
 
 Runtime input rebinding for Godot 4 / C#: rebind keyboard and mouse-button
 actions, detect conflicts, reset to defaults, and persist overrides — all on top
-of Godot's built-in `InputMap`. Dependency-free (`GD.Print` logging, own config
-file).
+of Godot's built-in `InputMap`. Also ships a last-used-device tracker (keyboard/
+mouse vs gamepad) for prompt-glyph and aim-assist style logic. Dependency-free
+(`GD.Print` logging, own config file).
 
 ## Files
 
 | File | Role |
 |------|------|
 | `InputRemapManager.cs` | Autoload singleton with the rebinding API. |
+| `InputDeviceTracker.cs` | Autoload singleton that tracks the last-used input device. |
 | `Log.cs` | Internal `GD.Print` logging shim. |
 
 ## Setup
@@ -56,6 +58,35 @@ mgr.ResetAllActions();
 `BindingChanged(string actionName)` fires whenever a binding changes — connect to
 it to refresh your controls UI and any on-screen key hints.
 
+## Device tracking
+
+Register the second autoload to track whether the player last used keyboard/
+mouse or a gamepad (Project Settings → Autoload):
+
+```
+InputDeviceTracker = "*res://addons/InputRemapKit/InputDeviceTracker.cs"
+```
+
+It listens on `_Input` and flips `ActiveDevice` on any keypress, mouse click,
+mouse motion past a small dead zone, joypad button press, or joypad axis motion
+past a dead zone — then emits `DeviceChanged`:
+
+```csharp
+using InputRemapKit;
+
+var tracker = InputDeviceTracker.Instance;
+
+tracker.DeviceChanged += device =>
+{
+    var active = (ActiveInputDevice)device;
+    GD.Print($"Active device is now: {active}");
+    // e.g. swap prompt glyphs, or let mouse aim override stick aim
+};
+
+if (tracker.ActiveDevice == ActiveInputDevice.Gamepad)
+    ShowGamepadPrompts();
+```
+
 ## Notes / scope
 
 - Persists keyboard (`InputEventKey`, physical keycode preferred) and mouse-button
@@ -65,7 +96,11 @@ it to refresh your controls UI and any on-screen key hints.
 
 ## Porting caveats
 
-None. Depends only on Godot's `InputMap` and writes `user://input_bindings.cfg`.
+None beyond Godot's `InputMap` and `user://input_bindings.cfg`. Ships two
+autoloads — `InputRemapManager` for rebinding and `InputDeviceTracker` for
+last-used-device. They are independent; register either or both.
+`DeviceChanged` passes the device as an `int` because Godot signals cannot
+carry a C# enum — cast to `ActiveInputDevice` at the receiving end.
 
 ## Shipping as a submodule
 
