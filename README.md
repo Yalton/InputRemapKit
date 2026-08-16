@@ -14,6 +14,24 @@ mouse vs gamepad) for prompt-glyph and aim-assist style logic. Dependency-free
 | `InputDeviceTracker.cs` | Autoload singleton that tracks the last-used input device. |
 | `Log.cs` | Internal `GD.Print` logging shim. |
 
+## Install
+
+The repository is private, so whoever installs it needs access to
+`repo.billbert.co`.
+
+As a submodule, if you want `git pull` to bring updates:
+
+```bash
+git submodule add git@repo.billbert.co:yalt/InputRemapKit.git addons/InputRemapKit
+```
+
+Or copy the folder into `res://addons/InputRemapKit/`. There is no build step and no
+dependencies, so a plain copy works exactly as well and is easier to edit in
+place — which the porting caveats below assume you may want to.
+
+If you already committed the folder inline, `git rm -r --cached addons/InputRemapKit`
+first; `git submodule add` refuses a path that is already in the index.
+
 ## Setup
 
 1. Copy/clone this folder to `res://addons/InputRemapKit/`.
@@ -102,9 +120,3 @@ last-used-device. They are independent; register either or both.
 `DeviceChanged` passes the device as an `int` because Godot signals cannot
 carry a C# enum — cast to `ActiveInputDevice` at the receiving end.
 
-## Shipping as a submodule
-
-```bash
-git rm -r addons/InputRemapKit      # if it was committed inline first
-git submodule add git@github.com:Yalton/InputRemapManager.git addons/InputRemapKit
-```
