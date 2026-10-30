@@ -17,6 +17,7 @@ namespace InputRemapKit;
 /// </summary>
 public partial class InputRemapManager : Node
 {
+	private static bool _liveMarkerPrinted;
 	private const string MODULE_NAME = "InputRemapManager";
 	private const string CONFIG_FILE = "input_bindings.cfg";
 	private static string CONFIG_PATH => "user://" + CONFIG_FILE;
@@ -50,6 +51,11 @@ public partial class InputRemapManager : Node
 
 	public override void _Ready()
 	{
+		if (!_liveMarkerPrinted)
+		{
+			_liveMarkerPrinted = true;
+			GD.Print("[InputRemapKit] live");
+		}
 		_instance = this;
 		Log.RegisterModule(MODULE_NAME, false);
 

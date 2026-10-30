@@ -16,33 +16,37 @@ mouse vs gamepad) for prompt-glyph and aim-assist style logic. Dependency-free
 
 ## Install
 
-The repository is private, so whoever installs it needs access to
-`repo.billbert.co`.
-
-As a submodule, if you want `git pull` to bring updates:
-
 ```bash
-git submodule add git@repo.billbert.co:yalt/InputRemapKit.git addons/InputRemapKit
+git submodule add -b stitchability git@repo.billbert.co:yalt/InputRemapKit.git addons/InputRemapKit
 ```
 
-Or copy the folder into `res://addons/InputRemapKit/`. There is no build step and no
-dependencies, so a plain copy works exactly as well and is easier to edit in
-place — which the porting caveats below assume you may want to.
+## Wiring
 
-If you already committed the folder inline, `git rm -r --cached addons/InputRemapKit`
-first; `git submodule add` refuses a path that is already in the index.
+Register the autoload in `project.godot`:
 
-## Setup
+```ini
+[autoload]
+InputRemapManager="*res://addons/InputRemapKit/InputRemapManager.cs"
+```
 
-1. Copy/clone this folder to `res://addons/InputRemapKit/`.
-2. Register the autoload (Project Settings → Autoload):
-   ```
-   InputRemapManager = "*res://addons/InputRemapKit/InputRemapManager.cs"
-   ```
+Then use it:
 
-That's it — it works out of the box. On startup it snapshots your current
+```csharp
+using InputRemapKit;
+
+public override void _Ready()
+{
+    var mgr = InputRemapManager.Instance;          // autoload prints "[InputRemapKit] live"
+    foreach (string action in mgr.RebindableActions)
+        GD.Print($"{action} = {mgr.GetCurrentEvent(action)?.AsText()}");
+}
+```
+
+Running the game prints `[InputRemapKit] live` once.
+
+It works with no further setup. On startup it snapshots your current
 `InputMap` as the defaults and applies any saved overrides from
-`user://input_bindings.cfg`.
+`user://input_bindings.cfg`. The optional second autoload (`InputDeviceTracker`) is described under Device tracking.
 
 ## Which actions are rebindable?
 
@@ -108,8 +112,7 @@ if (tracker.ActiveDevice == ActiveInputDevice.Gamepad)
 ## Notes / scope
 
 - Persists keyboard (`InputEventKey`, physical keycode preferred) and mouse-button
-  (`InputEventMouseButton`) events. Joypad events aren't serialized (extend
-  `SerializeEvent`/`DeserializeEvent` if you need them).
+  (`InputEventMouseButton`) events. Joypad events aren't serialized.
 - No `[GlobalClass]`, so no host-project type collisions.
 
 ## Porting caveats
