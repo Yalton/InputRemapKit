@@ -15,7 +15,7 @@ entry:
   - "InputRemapManager.RemapAction"
   - "InputRemapManager.GetConflictingAction"
   - "InputDeviceTracker.Instance"
-liveness: "prints [InputRemapKit] live at startup"
+liveness: "[InputRemapKit] live"
 docs: README.md
 example: README.md#wiring
 test: "godot --headless --path ../InputRemapKit.demo -- --smoke"

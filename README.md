@@ -32,13 +32,17 @@ InputRemapManager="*res://addons/InputRemapKit/InputRemapManager.cs"
 Then use it:
 
 ```csharp
+using Godot;
 using InputRemapKit;
 
-public override void _Ready()
+public partial class Main : Node
 {
-    var mgr = InputRemapManager.Instance;          // autoload prints "[InputRemapKit] live"
-    foreach (string action in mgr.RebindableActions)
-        GD.Print($"{action} = {mgr.GetCurrentEvent(action)?.AsText()}");
+    public override void _Ready()
+    {
+        var mgr = InputRemapManager.Instance;          // autoload prints "[InputRemapKit] live"
+        foreach (string action in mgr.RebindableActions)
+            GD.Print($"{action} = {mgr.GetCurrentEvent(action)?.AsText()}");
+    }
 }
 ```
 
