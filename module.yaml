@@ -7,7 +7,7 @@ replaces:
   - "saving and loading custom key bindings"
   - "key conflict detection"
   - "tracking keyboard vs gamepad as the last-used device"
-install: "git submodule add -b stitchability git@repo.billbert.co:yalt/InputRemapKit.git addons/InputRemapKit"
+install: "git submodule add git@repo.billbert.co:artifactory/InputRemapKit.git addons/InputRemapKit"
 setup:
   - "project.godot [autoload]: InputRemapManager=\"*res://addons/InputRemapKit/InputRemapManager.cs\""
 entry:

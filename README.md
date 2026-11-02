@@ -17,7 +17,7 @@ mouse vs gamepad) for prompt-glyph and aim-assist style logic. Dependency-free
 ## Install
 
 ```bash
-git submodule add -b stitchability git@repo.billbert.co:yalt/InputRemapKit.git addons/InputRemapKit
+git submodule add git@repo.billbert.co:artifactory/InputRemapKit.git addons/InputRemapKit
 ```
 
 ## Wiring
